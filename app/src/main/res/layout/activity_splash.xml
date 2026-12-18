@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@color/cream"
+    android:padding="28dp">
+
+    <ImageView
+        android:layout_width="115dp"
+        android:layout_height="115dp"
+        android:src="@drawable/logo_mark"
+        android:contentDescription="Dreamy Bliss logo" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Dreamy Bliss"
+        android:textSize="34sp"
+        android:textStyle="bold"
+        android:textColor="@color/plum"
+        android:layout_marginTop="22dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="A little sweetness in every bite ♡"
+        android:textSize="14sp"
+        android:textColor="@color/deep_rose"
+        android:layout_marginTop="9dp" />
+
+    <View
+        android:layout_width="55dp"
+        android:layout_height="3dp"
+        android:background="@color/pink"
+        android:layout_marginTop="28dp" />
+
+</LinearLayout>

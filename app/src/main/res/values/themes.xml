@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.DreamyBliss"
+        parent="Theme.MaterialComponents.DayNight.NoActionBar">
+
+        <item name="colorPrimary">@color/pink</item>
+        <item name="colorPrimaryVariant">@color/deep_rose</item>
+        <item name="colorSecondary">@color/blush</item>
+        <item name="android:colorAccent">@color/pink</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:statusBarColor">@color/cream</item>
+        <item name="android:navigationBarColor">@color/cream</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/cream</item>
+
+    </style>
+
+</resources>

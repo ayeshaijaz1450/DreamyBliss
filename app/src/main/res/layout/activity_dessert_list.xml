@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/cream"
+    android:padding="20dp">
+
+    <ImageButton
+        android:id="@+id/btnBack"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:src="@android:drawable/ic_media_previous"
+        android:background="@drawable/bg_card"
+        android:contentDescription="Back" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Our Desserts"
+        android:textColor="@color/plum"
+        android:textSize="27sp"
+        android:textStyle="bold"
+        android:layout_marginTop="20dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Find something sweet today"
+        android:textColor="@color/deep_rose"
+        android:textSize="14sp"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="18dp" />
+
+    <EditText
+        android:id="@+id/etListSearch"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:hint="Search desserts..."
+        android:singleLine="true"
+        android:paddingHorizontal="16dp"
+        android:background="@drawable/bg_input"
+        android:drawableStart="@android:drawable/ic_menu_search"
+        android:drawablePadding="10dp" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvDesserts"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingTop="16dp"
+        android:paddingBottom="12dp" />
+
+</LinearLayout>
