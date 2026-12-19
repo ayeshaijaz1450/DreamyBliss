@@ -19,6 +19,7 @@ public class LoginActivity extends AppCompatActivity {
     private EditText etPassword;
     private Button btnLogin;
     private TextView txtToggle;
+    private TextView txtSubtitle;
 
     private boolean isSignUp = true;
 
@@ -32,6 +33,7 @@ public class LoginActivity extends AppCompatActivity {
         etPassword = findViewById(R.id.etPassword);
         btnLogin = findViewById(R.id.btnLogin);
         txtToggle = findViewById(R.id.txtToggle);
+        txtSubtitle = findViewById(R.id.txtSubtitle);
 
         updateUI();
 
@@ -40,22 +42,24 @@ public class LoginActivity extends AppCompatActivity {
             updateUI();
         });
 
-        btnLogin.setOnClickListener(v -> handleLoginOrSignUp());
+        btnLogin.setOnClickListener(v -> handleAuth());
     }
 
     private void updateUI() {
         if (isSignUp) {
             etName.setVisibility(View.VISIBLE);
+            txtSubtitle.setText("Create your account to save favorite recipes ♡");
             btnLogin.setText("Create Account");
             txtToggle.setText("Already have an account? Log In");
         } else {
             etName.setVisibility(View.GONE);
+            txtSubtitle.setText("Welcome back! Please enter your details ♡");
             btnLogin.setText("Log In");
             txtToggle.setText("Don't have an account? Sign Up");
         }
     }
 
-    private void handleLoginOrSignUp() {
+    private void handleAuth() {
         String name = etName.getText().toString().trim();
         String email = etEmail.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
@@ -80,15 +84,19 @@ public class LoginActivity extends AppCompatActivity {
 
         if (isSignUp || !TextUtils.isEmpty(name)) {
             editor.putString("name", name);
-        } else if (!preferences.contains("name")) {
-            editor.putString("name", "Dessert Lover");
+        } else if (!preferences.contains("name") || TextUtils.isEmpty(preferences.getString("name", ""))) {
+            String defaultName = email.contains("@") ? email.split("@")[0] : "Dessert Lover";
+            editor.putString("name", defaultName);
         }
 
         editor.putString("email", email);
         editor.putBoolean("loggedIn", true);
         editor.apply();
 
+        Toast.makeText(this, isSignUp ? "Account created successfully!" : "Logged in successfully!", Toast.LENGTH_SHORT).show();
+
         Intent intent = new Intent(LoginActivity.this, HomeActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
     }
