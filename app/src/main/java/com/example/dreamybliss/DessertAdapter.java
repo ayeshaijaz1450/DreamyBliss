@@ -62,7 +62,7 @@ public class DessertAdapter extends RecyclerView.Adapter<DessertAdapter.DessertV
 
         holder.txtName.setText(dessert.name);
         holder.txtDescription.setText(dessert.description);
-        holder.txtTime.setText(dessert.time);
+        holder.txtTime.setText("⏱ " + dessert.time);
 
         ImageLoader.load(dessert.imageUrl, holder.imgDessert);
 
@@ -88,8 +88,8 @@ public class DessertAdapter extends RecyclerView.Adapter<DessertAdapter.DessertV
 
         holder.btnFavorite.setImageResource(
                 isFavorite
-                        ? android.R.drawable.btn_star_big_on
-                        : android.R.drawable.btn_star_big_off
+                        ? R.drawable.ic_heart_filled
+                        : R.drawable.ic_heart_outline
         );
 
         holder.btnFavorite.setContentDescription(
