@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -15,85 +16,121 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingHorizontal="18dp"
+            android:paddingTop="18dp"
+            android:paddingBottom="12dp">
 
-            <TextView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="DREAMY BLISS"
-                android:textColor="@color/deep_rose"
-                android:textSize="13sp"
-                android:letterSpacing="0.16"
-                android:textStyle="bold" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
 
-            <TextView
-                android:id="@+id/txtWelcome"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="A little sweetness in every bite ♡"
-                android:textColor="@color/plum"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                android:layout_marginTop="8dp" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="DREAMY BLISS ୨୧"
+                        android:textColor="@color/pink"
+                        android:textSize="12sp"
+                        android:letterSpacing="0.14"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txtWelcome"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Sweet day, Dessert Lover ♡"
+                        android:textColor="@color/plum"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="2dp" />
+
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:src="@drawable/logo_mark"
+                    android:contentDescription="App Logo" />
+
+            </LinearLayout>
 
             <EditText
                 android:id="@+id/etSearch"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:hint="Search your favorite dessert..."
+                android:layout_height="48dp"
+                android:hint="Search 20 delicious desserts..."
                 android:singleLine="true"
                 android:paddingHorizontal="16dp"
                 android:background="@drawable/bg_input"
                 android:drawableStart="@android:drawable/ic_menu_search"
                 android:drawablePadding="10dp"
-                android:layout_marginTop="20dp" />
+                android:layout_marginTop="16dp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@drawable/bg_card"
-                android:padding="18dp"
-                android:layout_marginTop="20dp">
+                android:padding="16dp"
+                android:layout_marginTop="16dp">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Made with love, served with sweetness"
+                    android:text="Handcrafted Sweet Recipes ✨"
                     android:textColor="@color/plum"
-                    android:textSize="19sp"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Explore delicious treats and discover recipes to make your day sweeter."
+                    android:text="Discover 20 yummy desserts with ingredients, prep time, and step-by-step baking guides."
                     android:textColor="@color/deep_rose"
-                    android:textSize="14sp"
-                    android:lineSpacingExtra="4dp"
-                    android:layout_marginTop="8dp" />
+                    android:textSize="13sp"
+                    android:lineSpacingExtra="3dp"
+                    android:layout_marginTop="6dp" />
 
                 <Button
                     android:id="@+id/btnExplore"
                     android:layout_width="wrap_content"
-                    android:layout_height="48dp"
-                    android:text="Explore Desserts  →"
+                    android:layout_height="42dp"
+                    android:text="Explore All Desserts  →"
                     android:textAllCaps="false"
                     android:textColor="@color/white"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
                     android:background="@drawable/bg_button"
-                    android:layout_marginTop="14dp" />
+                    android:paddingHorizontal="16dp"
+                    android:layout_marginTop="12dp" />
 
             </LinearLayout>
 
-            <TextView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Our Sweet Collection"
-                android:textColor="@color/plum"
-                android:textSize="21sp"
-                android:textStyle="bold"
-                android:layout_marginTop="25dp"
-                android:layout_marginBottom="12dp" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="10dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Sweet Collection (20)"
+                    android:textColor="@color/plum"
+                    android:textSize="19sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvHome"
@@ -107,7 +144,7 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="65dp"
+        android:layout_height="60dp"
         android:orientation="horizontal"
         android:gravity="center"
         android:background="@color/white"
@@ -118,9 +155,10 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:text="Home"
+            android:text="🏠 Home"
             android:textAllCaps="false"
-            android:textColor="@color/deep_rose"
+            android:textColor="@color/pink"
+            android:textStyle="bold"
             android:background="@android:color/transparent" />
 
         <Button
@@ -138,7 +176,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:text="Profile"
+            android:text="👤 Profile"
             android:textAllCaps="false"
             android:textColor="@color/deep_rose"
             android:background="@android:color/transparent" />
