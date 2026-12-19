@@ -1,4 +1,3 @@
-
 package com.example.dreamybliss;
 
 import android.content.Intent;
@@ -21,11 +20,9 @@ public class SplashActivity extends AppCompatActivity {
             SharedPreferences preferences =
                     getSharedPreferences("DreamyBlissPrefs", MODE_PRIVATE);
 
-            boolean loggedIn =
-                    preferences.getBoolean("loggedIn", false);
+            boolean loggedIn = preferences.getBoolean("loggedIn", false);
 
             Intent intent;
-
             if (loggedIn) {
                 intent = new Intent(this, HomeActivity.class);
             } else {
@@ -35,6 +32,6 @@ public class SplashActivity extends AppCompatActivity {
             startActivity(intent);
             finish();
 
-        }, 1800);
+        }, 1500);
     }
 }
