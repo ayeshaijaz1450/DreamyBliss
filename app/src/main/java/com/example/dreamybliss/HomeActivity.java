@@ -1,6 +1,7 @@
 package com.example.dreamybliss;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -38,6 +39,10 @@ public class HomeActivity extends AppCompatActivity {
         Button navFav = findViewById(R.id.navFav);
         Button navProfile = findViewById(R.id.navProfile);
 
+        SharedPreferences preferences = getSharedPreferences("DreamyBlissPrefs", MODE_PRIVATE);
+        String name = preferences.getString("name", "Dessert Lover");
+        txtWelcome.setText("Sweet day, " + name + " ♡");
+
         rvHome.setLayoutManager(new GridLayoutManager(this, 2));
         rvHome.setNestedScrollingEnabled(false);
 
@@ -69,8 +74,7 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void loadDesserts(String query) {
-        ArrayList<Dessert> desserts =
-                databaseHelper.getDesserts(query, false);
+        ArrayList<Dessert> desserts = databaseHelper.getDesserts(query, false);
 
         adapter = new DessertAdapter(
                 this,
