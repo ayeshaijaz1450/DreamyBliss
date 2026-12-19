@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="105dp"
+    android:viewportWidth="360"
+    android:viewportHeight="105">
+
+    <!-- Hanging curved string -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#D9A6B2"
+        android:strokeWidth="1.5"
+        android:pathData="M0,8 Q90,18 180,8 Q270,18 360,8" />
+
+    <!-- Left hanging ribbon -->
+    <path
+        android:fillColor="#C9859A"
+        android:pathData="M48,15 L54,15 L54,65 L51,76 L48,65 Z" />
+
+    <!-- Left bow loops -->
+    <path
+        android:fillColor="#E8BFC8"
+        android:pathData="M51,19 C34,4 25,14 40,25 C44,28 48,25 51,22 C54,25 58,28 62,25 C77,14 68,4 51,19 Z" />
+
+    <path
+        android:fillColor="#985B75"
+        android:pathData="M48,19 Q51,15 54,19 L54,24 Q51,28 48,24 Z" />
+
+    <!-- Middle hanging ribbon -->
+    <path
+        android:fillColor="#DDA5B5"
+        android:pathData="M177,14 L183,14 L183,74 L180,87 L177,74 Z" />
+
+    <!-- Middle bow loops -->
+    <path
+        android:fillColor="#F0CDD5"
+        android:pathData="M180,19 C162,3 153,14 169,26 C173,29 177,25 180,22 C183,25 187,29 191,26 C207,14 198,3 180,19 Z" />
+
+    <path
+        android:fillColor="#985B75"
+        android:pathData="M177,19 Q180,15 183,19 L183,24 Q180,28 177,24 Z" />
+
+    <!-- Right hanging ribbon -->
+    <path
+        android:fillColor="#C9859A"
+        android:pathData="M306,15 L312,15 L312,65 L309,76 L306,65 Z" />
+
+    <!-- Right bow loops -->
+    <path
+        android:fillColor="#E8BFC8"
+        android:pathData="M309,19 C292,4 283,14 298,25 C302,28 306,25 309,22 C312,25 316,28 320,25 C335,14 326,4 309,19 Z" />
+
+    <path
+        android:fillColor="#985B75"
+        android:pathData="M306,19 Q309,15 312,19 L312,24 Q309,28 306,24 Z" />
+
+</vector>

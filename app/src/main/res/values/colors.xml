@@ -1,11 +1,20 @@
-
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="blush">#F5DCE6</color>
-    <color name="pink">#D98EAA</color>
-    <color name="deep_rose">#985B75</color>
-    <color name="cream">#FFF8F3</color>
+
+    <!-- Main theme colors -->
+    <color name="cream">#FFF9F4</color>
     <color name="paper">#FFFCFA</color>
-    <color name="plum">#634457</color>
     <color name="white">#FFFFFF</color>
+
+    <!-- Coquette pink shades -->
+    <color name="blush">#F8E8E8</color>
+    <color name="pink">#C9859A</color>
+    <color name="deep_rose">#795F68</color>
+
+    <!-- Text and headings -->
+    <color name="plum">#604354</color>
+
+    <!-- Extra accent -->
     <color name="sage">#DCE7D8</color>
+
 </resources>

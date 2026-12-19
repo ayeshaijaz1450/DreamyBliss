@@ -1,11 +1,10 @@
-
 package com.example.dreamybliss;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.util.Patterns;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -15,21 +14,18 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class LoginActivity extends AppCompatActivity {
 
-    private EditText etName, etEmail, etPassword;
+    private EditText etName;
+    private EditText etEmail;
+    private EditText etPassword;
     private Button btnLogin;
     private TextView txtToggle;
 
     private boolean isSignUp = true;
-    private SharedPreferences preferences;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
-
-        preferences = getSharedPreferences(
-                "DreamyBlissPrefs", MODE_PRIVATE
-        );
 
         etName = findViewById(R.id.etName);
         etEmail = findViewById(R.id.etEmail);
@@ -37,113 +33,62 @@ public class LoginActivity extends AppCompatActivity {
         btnLogin = findViewById(R.id.btnLogin);
         txtToggle = findViewById(R.id.txtToggle);
 
-        updateScreen();
-
-        btnLogin.setOnClickListener(v -> handleAuthentication());
+        updateUI();
 
         txtToggle.setOnClickListener(v -> {
             isSignUp = !isSignUp;
-            updateScreen();
+            updateUI();
         });
+
+        btnLogin.setOnClickListener(v -> handleLoginOrSignUp());
     }
 
-    private void updateScreen() {
-
+    private void updateUI() {
         if (isSignUp) {
-            etName.setVisibility(android.view.View.VISIBLE);
+            etName.setVisibility(View.VISIBLE);
             btnLogin.setText("Create Account");
             txtToggle.setText("Already have an account? Log In");
         } else {
-            etName.setVisibility(android.view.View.GONE);
+            etName.setVisibility(View.GONE);
             btnLogin.setText("Log In");
-            txtToggle.setText("New here? Create an Account");
+            txtToggle.setText("Don't have an account? Sign Up");
         }
     }
 
-    private void handleAuthentication() {
-
+    private void handleLoginOrSignUp() {
         String name = etName.getText().toString().trim();
         String email = etEmail.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
 
         if (isSignUp && TextUtils.isEmpty(name)) {
-            etName.setError("Enter your name");
-            etName.requestFocus();
+            Toast.makeText(this, "Please enter your name", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        if (TextUtils.isEmpty(email) ||
-                !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            etEmail.setError("Enter a valid email");
-            etEmail.requestFocus();
+        if (TextUtils.isEmpty(email)) {
+            Toast.makeText(this, "Please enter your email", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        if (password.length() < 6) {
-            etPassword.setError("Password must contain at least 6 characters");
-            etPassword.requestFocus();
+        if (TextUtils.isEmpty(password)) {
+            Toast.makeText(this, "Please enter your password", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        if (isSignUp) {
+        SharedPreferences preferences = getSharedPreferences("DreamyBlissPrefs", MODE_PRIVATE);
+        SharedPreferences.Editor editor = preferences.edit();
 
-            preferences.edit()
-                    .putString("name", name)
-                    .putString("email", email)
-                    .putString("password", password)
-                    .putBoolean("loggedIn", true)
-                    .apply();
-
-            Toast.makeText(
-                    this,
-                    "Account created successfully!",
-                    Toast.LENGTH_SHORT
-            ).show();
-
-            openHome();
-
-        } else {
-
-            String savedEmail = preferences.getString("email", "");
-            String savedPassword = preferences.getString("password", "");
-
-            if (email.equals(savedEmail) &&
-                    password.equals(savedPassword)) {
-
-                preferences.edit()
-                        .putBoolean("loggedIn", true)
-                        .apply();
-
-                Toast.makeText(
-                        this,
-                        "Welcome back!",
-                        Toast.LENGTH_SHORT
-                ).show();
-
-                openHome();
-
-            } else {
-                Toast.makeText(
-                        this,
-                        "Incorrect email or password. Create an account first.",
-                        Toast.LENGTH_LONG
-                ).show();
-            }
+        if (isSignUp || !TextUtils.isEmpty(name)) {
+            editor.putString("name", name);
+        } else if (!preferences.contains("name")) {
+            editor.putString("name", "Dessert Lover");
         }
-    }
 
-    private void openHome() {
+        editor.putString("email", email);
+        editor.putBoolean("loggedIn", true);
+        editor.apply();
 
-        Intent intent = new Intent(
-                LoginActivity.this,
-                HomeActivity.class
-        );
-
-        intent.setFlags(
-                Intent.FLAG_ACTIVITY_NEW_TASK |
-                        Intent.FLAG_ACTIVITY_CLEAR_TASK
-        );
-
+        Intent intent = new Intent(LoginActivity.this, HomeActivity.class);
         startActivity(intent);
         finish();
     }
